@@ -5,10 +5,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#111827" />
     <title>Turbo Wyścig</title>
-    <script type="module" crossorigin src="./assets/index-ClKwtdLo.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DWY03Ehx.css">
+    <style>
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(circle at 50% 20%, #1e3a5f 0, #0f172a 58%, #080f1d 100%);
+        color: #f8fafc;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        opacity: 1;
+        transition: opacity 450ms ease;
+      }
+      #loading-screen[hidden] { display: none !important; }
+      #loading-screen.is-finishing { opacity: 0; pointer-events: none; }
+      .loading-card { width: min(440px, 100%); }
+      .loading-kicker {
+        color: #fbbf24;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.22em;
+      }
+      .loading-card h1 { margin: 12px 0 8px; font-size: clamp(28px, 6vw, 44px); }
+      #loading-description { min-height: 24px; margin: 0 0 24px; color: #cbd5e1; font-size: 15px; }
+      .loading-progress {
+        width: 100%;
+        height: 12px;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 20%);
+        border-radius: 999px;
+        background: rgb(0 0 0 / 30%);
+      }
+      #loading-bar {
+        width: 0%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #f59e0b, #fde68a);
+        transition: width 180ms ease;
+      }
+      .loading-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 10px;
+        color: #94a3b8;
+        font-size: 12px;
+      }
+      #loading-percent { color: #fde68a; font-weight: 900; }
+      #loading-retry {
+        margin-top: 24px;
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 12px;
+        background: #fbbf24;
+        color: #422006;
+        font: inherit;
+        font-weight: 900;
+        cursor: pointer;
+      }
+      #loading-retry[hidden] { display: none !important; }
+      @media (max-height: 420px) {
+        #loading-screen { padding: 14px; }
+        .loading-card h1 { margin: 6px 0; font-size: 28px; }
+        #loading-description { margin-bottom: 14px; font-size: 13px; }
+        #loading-retry { margin-top: 12px; padding: 9px 16px; }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-D-fGQjzv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-8kEuGXXf.css">
   </head>
   <body>
+    <div id="loading-screen" role="status" aria-live="polite">
+      <div class="loading-card">
+        <span class="loading-kicker">TURBO WYŚCIG</span>
+        <h1>Przygotowanie toru</h1>
+        <p id="loading-description">Pobieram kod gry…</p>
+        <div id="loading-progress" class="loading-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="loading-bar"></div>
+        </div>
+        <div class="loading-meta">
+          <span id="loading-percent">0%</span>
+          <span>Proceduralny świat 3D</span>
+        </div>
+        <button id="loading-retry" type="button" hidden>Spróbuj ponownie</button>
+      </div>
+    </div>
+
     <canvas id="game-canvas" aria-label="Trójwymiarowy wyścig kartingowy"></canvas>
 
     <div id="hud" class="hud">
@@ -114,5 +200,96 @@
       <span>Wyścig zatrzymany do zmiany orientacji.</span>
     </div>
 
+    <script>
+      (() => {
+        const screen = document.getElementById('loading-screen');
+        const bar = document.getElementById('loading-bar');
+        const progress = document.getElementById('loading-progress');
+        const percent = document.getElementById('loading-percent');
+        const description = document.getElementById('loading-description');
+        const retry = document.getElementById('loading-retry');
+        const entry = document.getElementById('game-entry') ?? document.querySelector('script[type="module"][src]');
+        if (!screen || !bar || !progress || !percent || !description || !retry) return;
+
+        let finished = false;
+        let finishing = false;
+        let failed = false;
+        let bootStarted = false;
+        let downloadDone = false;
+        let downloadTimer = 0;
+
+        const update = (value, label) => {
+          if (finished || failed) return;
+          // Updates remain enabled during the fade so the final timed stage
+          // is shown instead of jumping to 100% before the loader disappears.
+          const next = Math.max(0, Math.min(1, Number(value) || 0));
+          const rounded = Math.round(next * 100);
+          bar.style.width = `${rounded}%`;
+          percent.textContent = `${rounded}%`;
+          progress.setAttribute('aria-valuenow', String(rounded));
+          if (label) description.textContent = label;
+          if (next >= 0.08 && label && !label.startsWith('Pobieram')) {
+            bootStarted = true;
+            downloadDone = true;
+            if (downloadTimer) window.clearInterval(downloadTimer);
+            downloadTimer = 0;
+          }
+        };
+
+        const fail = (message) => {
+          if (finished) return;
+          failed = true;
+          screen.hidden = false;
+          screen.classList.remove('is-finishing');
+          description.textContent = message;
+          percent.textContent = 'Błąd';
+          retry.hidden = false;
+        };
+
+        const finish = () => {
+          if (finished || finishing) return Promise.resolve();
+          finishing = true;
+          screen.classList.add('is-finishing');
+          return new Promise((resolve) => {
+            window.setTimeout(() => {
+              update(1, description.textContent);
+              finished = true;
+              screen.hidden = true;
+              resolve();
+            }, 480);
+          });
+        };
+
+        retry.addEventListener('click', () => window.location.reload());
+        window.addEventListener('error', (event) => {
+          if (event.target instanceof HTMLScriptElement) {
+            fail('Nie udało się pobrać kodu gry. Sprawdź połączenie i spróbuj ponownie.');
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', () => {
+          fail('Wystąpił błąd podczas uruchamiania. Spróbuj ponownie.');
+        });
+
+        window.__turboLoader = { update, finish, fail };
+
+        // Resource Timing gives a real download-completion update without a
+        // fake animation. The main boot takes over as soon as execution starts.
+        const entryUrl = entry instanceof HTMLScriptElement ? entry.src : '';
+        downloadTimer = window.setInterval(() => {
+          if (bootStarted || downloadDone || !entryUrl) return;
+          const resources = performance.getEntriesByType('resource');
+          const resource = resources.find((item) => item.name === entryUrl);
+          const bytes = resources.reduce((sum, item) => sum + item.encodedBodySize, 0);
+          if (resource && resource.responseEnd > 0) {
+            downloadDone = true;
+            window.clearInterval(downloadTimer);
+            downloadTimer = 0;
+            update(0.08, 'Kod pobrany. Przygotowuję renderer…');
+          } else if (bytes > 0) {
+            description.textContent = `Pobieram kod gry… ${Math.round(bytes / 1024)} KB`;
+          }
+        }, 100);
+      })();
+    </script>
   </body>
 </html>

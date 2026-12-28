@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>Turbo Wyścig</title>
+    <script type="module" crossorigin src="./assets/index-Dd6SLBSa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DfBZ0HfC.css">
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="Trójwymiarowy wyścig kartingowy"></canvas>
+
+    <div id="hud" class="hud">
+      <div class="hud-top">
+        <div class="hud-panel">
+          <span class="hud-label">OKRĄŻENIE</span>
+          <strong id="lap-counter">1 / 3</strong>
+        </div>
+        <div class="hud-panel">
+          <span class="hud-label">POZYCJA</span>
+          <strong id="position-counter">1 / 4</strong>
+        </div>
+        <div class="hud-panel">
+          <span class="hud-label">CZAS</span>
+          <strong id="time-counter">00:00.000</strong>
+        </div>
+      </div>
+
+      <div id="item-slot" class="item-slot">
+        <span class="hud-label">PRZEDMIOT</span>
+        <strong id="item-name">PUSTY</strong>
+        <small>SPACJA — użyj</small>
+      </div>
+
+      <div class="speed-panel">
+        <strong id="speed-counter">0</strong>
+        <span>km/h</span>
+      </div>
+
+      <div class="controls-hint">
+        W/↑ gaz · S/↓ hamulec · A/D skręt · SPACJA przedmiot · E powrót po upadku · P pauza · R restart
+      </div>
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <div id="recovery-screen" class="recovery-banner hidden" role="status" aria-live="polite">
+      <strong>UPADEK Z TORU</strong>
+      <span>Naciśnij <kbd>E</kbd>, aby wrócić na tor</span>
+    </div>
+
+    <div id="countdown" class="overlay countdown-overlay">
+      <div id="countdown-text" class="countdown-text">3</div>
+      <p>Przygotuj się do wyścigu</p>
+    </div>
+
+    <div id="pause-screen" class="overlay hidden">
+      <div class="results-card">
+        <span class="eyebrow">PRZERWA</span>
+        <h1>Pauza</h1>
+        <p>Naciśnij P, aby kontynuować.</p>
+      </div>
+    </div>
+
+    <div id="results-screen" class="overlay hidden">
+      <div class="results-card">
+        <span class="eyebrow">WYŚCIG ZAKOŃCZONY</span>
+        <h1 id="results-title">Wyniki</h1>
+        <div id="results-list" class="results-list"></div>
+        <button id="restart-button" type="button">Zagraj ponownie</button>
+        <p class="results-hint">Możesz też nacisnąć R lub Enter.</p>
+      </div>
+    </div>
+
+  </body>
+</html>

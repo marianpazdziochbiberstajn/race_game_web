@@ -75,8 +75,8 @@
         #loading-retry { margin-top: 12px; padding: 9px 16px; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-Ccgh2vKM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CxLpWkwd.css">
+    <script type="module" crossorigin src="./assets/index-CG6t1SuI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BzCHJ1XT.css">
   </head>
   <body>
     <div id="loading-screen" role="status" aria-live="polite">
@@ -96,6 +96,35 @@
     </div>
 
     <canvas id="game-canvas" aria-label="Trójwymiarowy wyścig kartingowy"></canvas>
+
+    <div id="garage-screen" class="overlay garage-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="garage-title" aria-hidden="true">
+      <div class="garage-card">
+        <span class="eyebrow">USTAWIENIA AUTA</span>
+        <h1 id="garage-title">Garaż</h1>
+        <div class="garage-sliders">
+          <label class="garage-control" for="power-slider">
+            <span class="garage-control-heading"><span>MOC SILNIKA</span><output id="power-value" for="power-slider">100 %</output></span>
+            <input id="power-slider" type="range" min="80" max="125" step="5" value="100" />
+            <small id="power-description">Fabryczna moc: zbalansowane przyspieszenie</small>
+          </label>
+          <label class="garage-control" for="grip-slider">
+            <span class="garage-control-heading"><span>PRZYCZEPNOŚĆ</span><output id="grip-value" for="grip-slider">100 %</output></span>
+            <input id="grip-slider" type="range" min="80" max="130" step="5" value="100" />
+            <small id="grip-description">Fabryczna przyczepność: przewidywalna jazda</small>
+          </label>
+        </div>
+        <div class="garage-metrics" aria-label="Symulacja prostej">
+          <div><span>0–100 km/h</span><strong id="zero-hundred">2,03 s</strong></div>
+          <div><span>PRĘDKOŚĆ MAKSYMALNA</span><strong id="top-speed">179 km/h</strong></div>
+        </div>
+        <div class="garage-presets" aria-label="Gotowe ustawienia">
+          <button type="button" data-garage-preset="balanced" aria-pressed="true">ZRÓWNOWAŻONE</button>
+          <button type="button" data-garage-preset="drift" aria-pressed="false">DRIFT</button>
+          <button type="button" data-garage-preset="race" aria-pressed="false">WYŚCIGOWE</button>
+        </div>
+        <button id="garage-start-button" class="garage-start" type="button">START</button>
+      </div>
+    </div>
 
     <div id="hud" class="hud">
       <div class="hud-top">
@@ -158,6 +187,7 @@
         <h1>Pauza</h1>
         <p class="keyboard-only">Naciśnij P, aby kontynuować.</p>
         <p class="touch-only">Dotknij ⏸, aby kontynuować.</p>
+        <button id="pause-garage-button" class="secondary-button" type="button">Garaż</button>
       </div>
     </div>
 
@@ -167,6 +197,7 @@
         <h1 id="results-title">Wyniki</h1>
         <div id="results-list" class="results-list"></div>
         <button id="restart-button" type="button">Zagraj ponownie</button>
+        <button id="results-garage-button" class="secondary-button" type="button">Garaż</button>
         <p class="results-hint keyboard-only">Możesz też nacisnąć R lub Enter.</p>
         <p class="results-hint touch-only">Możesz też dotknąć przycisku restartu.</p>
       </div>

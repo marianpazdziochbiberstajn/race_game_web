@@ -75,8 +75,8 @@
         #loading-retry { margin-top: 12px; padding: 9px 16px; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-Co09Mezo.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DJSz0mPR.css">
+    <script type="module" crossorigin src="./assets/index-Ckx-UR5D.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-lChtOyo_.css">
   </head>
   <body>
     <div id="loading-screen" role="status" aria-live="polite">
@@ -97,50 +97,73 @@
 
     <canvas id="game-canvas" aria-label="Trójwymiarowy wyścig kartingowy"></canvas>
 
-    <div id="garage-screen" class="overlay garage-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="garage-title" aria-hidden="true">
-      <div class="garage-card">
-        <span class="eyebrow">USTAWIENIA AUTA</span>
-        <h1 id="garage-title">Garaż</h1>
-        <div class="map-selector" role="group" aria-label="Wybór mapy">
-          <button class="map-tile" type="button" data-map="tor" aria-pressed="true">
-            <span class="map-tile-name">Tor</span>
-            <canvas class="map-thumbnail" data-map-canvas="tor" width="180" height="72" aria-hidden="true"></canvas>
-            <small class="map-drift-record" data-map-drift-record="tor"></small>
-          </button>
-          <button class="map-tile" type="button" data-map="gory" aria-pressed="false">
-            <span class="map-tile-name">Górska droga</span>
-            <canvas class="map-thumbnail" data-map-canvas="gory" width="180" height="72" aria-hidden="true"></canvas>
-            <small class="map-drift-record" data-map-drift-record="gory"></small>
-          </button>
+    <div id="garage-screen" class="overlay garage-overlay hidden" role="dialog" aria-modal="true" aria-label="Menu gry" aria-hidden="true">
+      <section id="menu-screen" class="menu-screen menu-main" aria-label="Menu główne">
+        <div class="menu-main-content">
+          <h1 class="menu-title">TURBO<br /><span>WYŚCIG</span></h1>
+          <button id="menu-start-button" class="menu-button menu-primary" type="button">START</button>
+          <button id="menu-settings-button" class="menu-button menu-secondary" type="button">USTAWIENIA</button>
+          <p class="menu-keyboard-hint keyboard-only">↑ ↓ wybór · Enter zatwierdź</p>
         </div>
-        <div class="garage-sliders">
-          <label class="garage-control" for="power-slider">
-            <span class="garage-control-heading"><span>MOC SILNIKA</span><output id="power-value" for="power-slider">100 %</output></span>
-            <input id="power-slider" type="range" min="80" max="125" step="5" value="100" />
-            <small id="power-description">Fabryczna moc: zbalansowane przyspieszenie</small>
-          </label>
-          <label class="garage-control" for="grip-slider">
-            <span class="garage-control-heading"><span>PRZYCZEPNOŚĆ</span><output id="grip-value" for="grip-slider">100 %</output></span>
-            <input id="grip-slider" type="range" min="40" max="130" step="5" value="100" />
-            <small id="grip-description">Fabryczna przyczepność: przewidywalna jazda</small>
-          </label>
-          <label class="garage-control" for="steering-slider">
-            <span class="garage-control-heading"><span>CZUŁOŚĆ KIEROWNICY</span><output id="steering-value" for="steering-slider">100 %</output></span>
-            <input id="steering-slider" type="range" min="50" max="150" step="5" value="100" />
-            <small id="steering-description">Fabryczna czułość: zbalansowana reakcja kierownicy</small>
-          </label>
+      </section>
+
+      <section id="settings-screen" class="menu-screen settings-screen hidden" aria-label="Ustawienia" aria-hidden="true">
+        <div class="garage-card settings-card">
+          <h1 id="settings-title">Ustawienia</h1>
+          <div class="garage-sliders">
+            <label class="garage-control" for="power-slider">
+              <span class="garage-control-heading"><span>MOC SILNIKA</span><output id="power-value" for="power-slider">100 %</output></span>
+              <input id="power-slider" type="range" min="80" max="125" step="5" value="100" />
+              <small id="power-description">Fabryczna moc: zbalansowane przyspieszenie</small>
+            </label>
+            <label class="garage-control" for="grip-slider">
+              <span class="garage-control-heading"><span>PRZYCZEPNOŚĆ</span><output id="grip-value" for="grip-slider">100 %</output></span>
+              <input id="grip-slider" type="range" min="40" max="130" step="5" value="100" />
+              <small id="grip-description">Fabryczna przyczepność: przewidywalna jazda</small>
+            </label>
+            <label class="garage-control" for="steering-slider">
+              <span class="garage-control-heading"><span>CZUŁOŚĆ KIEROWNICY</span><output id="steering-value" for="steering-slider">100 %</output></span>
+              <input id="steering-slider" type="range" min="50" max="300" step="5" value="100" />
+              <small id="steering-description">Fabryczna czułość: zbalansowana reakcja kierownicy</small>
+            </label>
+          </div>
+          <div class="garage-metrics" aria-label="Symulacja prostej">
+            <div><span>0–100 km/h</span><strong id="zero-hundred">2,03 s</strong></div>
+            <div><span>PRĘDKOŚĆ MAKSYMALNA</span><strong id="top-speed">179 km/h</strong></div>
+          </div>
+          <div class="garage-presets" aria-label="Gotowe ustawienia">
+            <button type="button" data-garage-preset="balanced" aria-pressed="true">ZRÓWNOWAŻONE</button>
+            <button type="button" data-garage-preset="drift" aria-pressed="false">DRIFT</button>
+            <button type="button" data-garage-preset="race" aria-pressed="false">WYŚCIGOWE</button>
+          </div>
+          <button id="settings-back-button" class="garage-start" type="button">WSTECZ</button>
         </div>
-        <div class="garage-metrics" aria-label="Symulacja prostej">
-          <div><span>0–100 km/h</span><strong id="zero-hundred">2,03 s</strong></div>
-          <div><span>PRĘDKOŚĆ MAKSYMALNA</span><strong id="top-speed">179 km/h</strong></div>
+      </section>
+
+      <section id="car-screen" class="menu-screen car-screen hidden" aria-label="Wybierz auto" aria-hidden="true">
+        <button id="car-back-button" class="menu-back-button" type="button">‹ MENU</button>
+        <h1 class="menu-screen-title">WYBIERZ AUTO</h1>
+        <span id="car-index" class="menu-step-indicator" hidden></span>
+        <button id="car-previous-button" class="menu-arrow-button car-arrow-left" type="button" aria-label="Poprzednie auto" hidden>‹</button>
+        <button id="car-next-arrow-button" class="menu-arrow-button car-arrow-right" type="button" aria-label="Następne auto" hidden>›</button>
+        <div class="car-details">
+          <h2 id="car-name">Formuła</h2>
+          <p id="car-description">Lekki bolid z odkrytymi kołami</p>
+          <div class="car-metrics">
+            <div><span>0–100 km/h</span><strong id="car-zero-hundred">2,03 s</strong></div>
+            <div><span>PRĘDKOŚĆ MAKS.</span><strong id="car-top-speed">179 km/h</strong></div>
+          </div>
         </div>
-        <div class="garage-presets" aria-label="Gotowe ustawienia">
-          <button type="button" data-garage-preset="balanced" aria-pressed="true">ZRÓWNOWAŻONE</button>
-          <button type="button" data-garage-preset="drift" aria-pressed="false">DRIFT</button>
-          <button type="button" data-garage-preset="race" aria-pressed="false">WYŚCIGOWE</button>
-        </div>
-        <button id="garage-start-button" class="garage-start" type="button">START</button>
-      </div>
+        <button id="car-next-button" class="menu-button menu-primary car-next-button" type="button">DALEJ</button>
+      </section>
+
+      <section id="map-screen" class="menu-screen map-screen hidden" aria-label="Wybierz tor" aria-hidden="true">
+        <button id="map-back-button" class="menu-back-button" type="button">‹ AUTO</button>
+        <h1 class="menu-screen-title">WYBIERZ TOR</h1>
+        <span id="map-index" class="menu-step-indicator"></span>
+        <div id="map-menu-grid" class="menu-map-grid" role="group" aria-label="Wybór mapy"></div>
+        <button id="map-start-button" class="menu-button menu-primary map-start-button" type="button">JEDŹ</button>
+      </section>
     </div>
 
     <div id="hud" class="hud">
@@ -218,12 +241,13 @@
     </div>
 
     <div id="pause-screen" class="overlay hidden">
-      <div class="results-card">
+      <div class="results-card pause-card">
         <span class="eyebrow">PRZERWA</span>
         <h1>Pauza</h1>
-        <p class="keyboard-only">Naciśnij P, aby kontynuować.</p>
-        <p class="touch-only">Dotknij ⏸, aby kontynuować.</p>
-        <button id="pause-garage-button" class="secondary-button" type="button">Garaż</button>
+        <button id="pause-continue-button" type="button">KONTYNUUJ</button>
+        <button id="pause-settings-button" class="secondary-button" type="button">USTAWIENIA</button>
+        <button id="pause-garage-button" class="secondary-button" type="button">MENU GŁÓWNE</button>
+        <p class="keyboard-only">P kontynuuje · Esc menu</p>
       </div>
     </div>
 
@@ -239,7 +263,7 @@
           <strong id="drift-new-record" class="drift-new-record">NOWY REKORD</strong>
         </div>
         <button id="restart-button" type="button">Zagraj ponownie</button>
-        <button id="results-garage-button" class="secondary-button" type="button">Garaż</button>
+        <button id="results-garage-button" class="secondary-button" type="button">Menu główne</button>
         <p class="results-hint keyboard-only">Możesz też nacisnąć R lub Enter.</p>
         <p class="results-hint touch-only">Możesz też dotknąć przycisku restartu.</p>
       </div>

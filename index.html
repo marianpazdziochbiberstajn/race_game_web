@@ -75,8 +75,8 @@
         #loading-retry { margin-top: 12px; padding: 9px 16px; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-DIwLwVUX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CPC8ntIj.css">
+    <script type="module" crossorigin src="./assets/index-Co09Mezo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DJSz0mPR.css">
   </head>
   <body>
     <div id="loading-screen" role="status" aria-live="polite">
@@ -105,10 +105,12 @@
           <button class="map-tile" type="button" data-map="tor" aria-pressed="true">
             <span class="map-tile-name">Tor</span>
             <canvas class="map-thumbnail" data-map-canvas="tor" width="180" height="72" aria-hidden="true"></canvas>
+            <small class="map-drift-record" data-map-drift-record="tor"></small>
           </button>
           <button class="map-tile" type="button" data-map="gory" aria-pressed="false">
             <span class="map-tile-name">Górska droga</span>
             <canvas class="map-thumbnail" data-map-canvas="gory" width="180" height="72" aria-hidden="true"></canvas>
+            <small class="map-drift-record" data-map-drift-record="gory"></small>
           </button>
         </div>
         <div class="garage-sliders">
@@ -155,6 +157,10 @@
           <span class="hud-label">CZAS</span>
           <strong id="time-counter">00:00.000</strong>
         </div>
+        <div class="hud-panel drift-hud-panel">
+          <span class="hud-label">DRIFT</span>
+          <strong id="drift-counter">0</strong>
+        </div>
       </div>
 
       <canvas id="minimap" class="minimap hidden" width="150" height="150" aria-label="Mapka toru"></canvas>
@@ -174,6 +180,21 @@
         W/↑ gaz · S/↓ hamulec · A/D skręt · SHIFT ręczny · SPACJA przedmiot · E powrót po upadku · P pauza · R restart · M muzyka · F dźwięk
       </div>
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <div id="drift-series" class="drift-series" aria-hidden="true">
+        <div id="drift-series-main" class="drift-series-main">
+          <strong id="drift-series-points" class="drift-series-points">0</strong>
+          <span class="drift-multiplier" aria-label="Mnożnik">
+            <span id="drift-multiplier-1" class="drift-multiplier-value drift-x1">x1</span>
+            <span id="drift-multiplier-2" class="drift-multiplier-value drift-x2">x2</span>
+            <span id="drift-multiplier-3" class="drift-multiplier-value drift-x3">x3</span>
+            <span id="drift-multiplier-4" class="drift-multiplier-value drift-x4">x4</span>
+          </span>
+          <span class="drift-series-track"><span id="drift-series-bar" class="drift-series-bar"></span></span>
+        </div>
+        <strong id="drift-loss" class="drift-loss">SERIA STRACONA</strong>
+      </div>
+      <strong id="drift-fly" class="drift-fly" aria-hidden="true"></strong>
     </div>
 
     <div id="audio-controls" class="audio-controls" aria-label="Ustawienia dźwięku">
@@ -211,6 +232,12 @@
         <span class="eyebrow">WYŚCIG ZAKOŃCZONY</span>
         <h1 id="results-title">Wyniki</h1>
         <div id="results-list" class="results-list"></div>
+        <div id="drift-results" class="drift-results">
+          <span>Drift: <strong id="drift-result-total">0</strong></span>
+          <span>Najlepsza seria: <strong id="drift-result-best">0</strong></span>
+          <span>Rekord: <strong id="drift-result-record">0</strong></span>
+          <strong id="drift-new-record" class="drift-new-record">NOWY REKORD</strong>
+        </div>
         <button id="restart-button" type="button">Zagraj ponownie</button>
         <button id="results-garage-button" class="secondary-button" type="button">Garaż</button>
         <p class="results-hint keyboard-only">Możesz też nacisnąć R lub Enter.</p>

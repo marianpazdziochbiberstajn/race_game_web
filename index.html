@@ -75,8 +75,8 @@
         #loading-retry { margin-top: 12px; padding: 9px 16px; }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-YTRTjNBC.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C50XdkFM.css">
+    <script type="module" crossorigin src="./assets/index-fyYNITKM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CEeqoCUl.css">
   </head>
   <body>
     <div id="loading-screen" role="status" aria-live="polite">
@@ -135,6 +135,16 @@
             <button type="button" data-garage-preset="balanced" aria-pressed="true">ZRÓWNOWAŻONE</button>
             <button type="button" data-garage-preset="drift" aria-pressed="false">DRIFT</button>
             <button type="button" data-garage-preset="race" aria-pressed="false">WYŚCIGOWE</button>
+          </div>
+          <div class="race-rules" aria-label="Zasady wyścigu">
+            <div class="race-rule">
+              <span>BROŃ</span>
+              <button id="rules-weapons-button" type="button" aria-pressed="true">WŁĄCZONA</button>
+            </div>
+            <div class="race-rule">
+              <span>PRZYSPIESZENIE</span>
+              <button id="rules-turbo-button" type="button" data-mode="both">PASEK + SKRZYNKI</button>
+            </div>
           </div>
           <button id="settings-back-button" class="garage-start" type="button">WSTECZ</button>
         </div>
@@ -203,8 +213,13 @@
         <span>km/h</span>
       </div>
 
+      <div id="turbo-meter" class="turbo-meter" aria-label="Energia przyspieszenia">
+        <span class="turbo-meter-label">TURBO</span>
+        <div class="turbo-meter-track"><div id="turbo-meter-fill" class="turbo-meter-fill"></div></div>
+      </div>
+
       <div class="controls-hint">
-        W/↑ gaz · S/↓ hamulec · A/D skręt · SHIFT ręczny · SPACJA przedmiot · E powrót po upadku · P pauza · R restart · M muzyka · F dźwięk
+        W/↑ gaz · S/↓ hamulec · A/D skręt · SHIFT ręczny · E turbo / powrót po upadku · SPACJA przedmiot · P pauza · R restart · M muzyka · F dźwięk
       </div>
       <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
@@ -235,7 +250,7 @@
 
     <div id="recovery-screen" class="recovery-banner hidden" role="status" aria-live="polite">
       <strong>UPADEK Z TORU</strong>
-      <span class="keyboard-only">Naciśnij <kbd>E</kbd>, aby wrócić na tor</span>
+      <span class="keyboard-only"><kbd>E</kbd> powrót · po puszczeniu przycisku: turbo</span>
       <span class="touch-only">Dotknij przycisku „NA TOR”</span>
     </div>
 
@@ -297,6 +312,14 @@
 
       <button class="touch-button touch-item" type="button" data-touch-action="item" aria-label="Użyj przedmiotu">
         PRZEDM.
+      </button>
+
+      <button class="touch-button touch-turbo" type="button" data-touch-action="turbo" aria-label="Przyśpieszenie — przytrzymaj">
+        <svg class="touch-turbo-ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="touch-turbo-ring-track" cx="32" cy="32" r="26"></circle>
+          <circle class="touch-turbo-ring" cx="32" cy="32" r="26"></circle>
+        </svg>
+        <span>TURBO</span>
       </button>
 
       <div class="touch-utility" aria-label="Pauza i restart">
